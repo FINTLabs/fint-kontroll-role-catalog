@@ -10,9 +10,9 @@ workflows:
         - 'azure/aks-set-context@v5.0.1'
         - 'azure/k8s-artifact-substitute@v2.0.0'
         - 'azure/k8s-bake@v4.1.1'
-        - 'azure/k8s-deploy@v7.0.0'
+        - 'azure/k8s-deploy@v7.0.1'
         - 'azure/login@v3.1.0'
-        - 'azure/use-kubelogin@v1.1'
+        - 'azure/use-kubelogin@v1.3'
         - 'docker/build-push-action@v7.4.0'
         - 'docker/login-action@v4.8.0'
         - 'docker/metadata-action@v6.2.0'
@@ -22,7 +22,7 @@ workflows:
         - 'azure/aks-set-context@v5.0.1'
         - 'azure/k8s-artifact-substitute@v2.0.0'
         - 'azure/k8s-bake@v4.1.1'
-        - 'azure/k8s-deploy@v7.0.0'
+        - 'azure/k8s-deploy@v7.0.1'
         - 'azure/login@v3.1.0'
         - 'azure/use-kubelogin@v1'
         - 'docker/build-push-action@v7.4.0'
@@ -59,9 +59,9 @@ dependencies:
         commit: 'sha1-bf8bfd33b007edea820fe80983239bca24012239'
         owner_id: 6844498
         repo_id: 216777951
-    'azure/k8s-deploy@v7.0.0':
-        ref: 'v7.0.0'
-        commit: 'sha1-51ca02a8b7225fbd0924aac359c5b336a5f1e5b4'
+    'azure/k8s-deploy@v7.0.1':
+        ref: 'v7.0.1'
+        commit: 'sha1-bf1ec05e1d736ac4ac70bae889d3ec48c79e2213'
         owner_id: 6844498
         repo_id: 206295157
     'azure/login@v3.1.0':
@@ -74,9 +74,9 @@ dependencies:
         commit: 'sha1-76597ae0fcbaace21b05e13a2cbf8daee2c6e820'
         owner_id: 6844498
         repo_id: 573563450
-    'azure/use-kubelogin@v1.1':
-        ref: 'v1.1'
-        commit: 'sha1-f97d9b69d7763ec064b1620d3bcd08f3cc627e6c'
+    'azure/use-kubelogin@v1.3':
+        ref: 'v1.3'
+        commit: 'sha1-0ce7c36141aa27d4934872cf00b0120804c98a29'
         owner_id: 6844498
         repo_id: 573563450
     'docker/build-push-action@v7.4.0':
