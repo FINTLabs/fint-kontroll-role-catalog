@@ -24,7 +24,7 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.context.annotation.Import;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -47,31 +47,31 @@ public class RoleControllerIntegrationTest extends DatabaseIntegrationTest {
     @Autowired
     private RoleService roleService;
 
-    @MockBean
+    @MockitoBean
     private AuthorizationClient authorizationClient;
 
-    @MockBean
+    @MockitoBean
     private RoleCatalogMembershipEntityProducerService roleCatalogMembershipEntityProducerService;
 
-    @MockBean
+    @MockitoBean
     private RoleCatalogRoleEntityProducerService roleCatalogRoleEntityProducerService;
 
-    @MockBean
+    @MockitoBean
     private RoleCatalogPublishingComponent roleCatalogPublishingComponent;
 
-    @MockBean
+    @MockitoBean
     private MembershipConsumerConfiguration membershipConsumerConfiguration;
 
-    @MockBean
+    @MockitoBean
     private RoleCatalogMembershipPublishingComponent roleCatalogMembershipPublishingComponent;
 
-    @MockBean
+    @MockitoBean
     private MemberConsumer memberConsumer;
 
-    @MockBean
+    @MockitoBean
     private RoleConsumerConfiguration roleConsumerConfiguration;
 
-    @MockBean
+    @MockitoBean
     private FintKontrollSecurityConfig fintKontrollSecurityConfig;
 
     @Autowired
@@ -87,10 +87,10 @@ public class RoleControllerIntegrationTest extends DatabaseIntegrationTest {
     private RoleRepository roleRepository;
 
 
-    @MockBean
+    @MockitoBean
     private Tracer tracer;
 
-    @MockBean
+    @MockitoBean
     private ProblemDetailFactory problemDetailFactory;
 
     Role role, role1, role2, role3, role4, role5;
@@ -210,7 +210,7 @@ public class RoleControllerIntegrationTest extends DatabaseIntegrationTest {
 
         when(authorizationClient.getUserScopesList()).thenReturn(userScopes);
 
-        ResponseEntity<Map<String, Object>> roles = roleController.getRoles(null, "%", List.of("ALLORGUNITS"), "ALLTYPES", false, 0, 10);
+        ResponseEntity<Map<String, Object>> roles = roleController.getRoles("%", List.of("ALLORGUNITS"), "ALLTYPES", false, 0, 10);
 
         assertThat(roles).isNotNull();
         assertThat(roles.getBody()).isNotNull();

@@ -19,7 +19,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.support.serializer.JsonSerializer;
@@ -63,25 +63,25 @@ public class MembershipConsumerIntegrationTest extends DatabaseIntegrationTest {
     @Autowired
     private EmbeddedKafkaBroker embeddedKafkaBroker;
 
-    @MockBean
+    @MockitoBean
     private RoleCatalogMembershipEntityProducerService roleCatalogMembershipEntityProducerService;
 
-    @MockBean
+    @MockitoBean
     private RoleCatalogRoleEntityProducerService roleCatalogRoleEntityProducerService;
 
-    @MockBean
+    @MockitoBean
     private RoleCatalogPublishingComponent roleCatalogPublishingComponent;
 
-    @MockBean
+    @MockitoBean
     private RoleCatalogMembershipPublishingComponent roleCatalogMembershipPublishingComponent;
 
-    @MockBean
+    @MockitoBean
     private MemberConsumer memberConsumer;
 
-    @MockBean
+    @MockitoBean
     private RoleConsumerConfiguration roleConsumerConfiguration;
 
-    @MockBean
+    @MockitoBean
     private FintKontrollSecurityConfig fintKontrollSecurityConfig;
 
     private static final String applicationId = "fint-kontroll-role-cat";

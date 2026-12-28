@@ -2,6 +2,7 @@ package no.fintlabs.role;
 
 import io.micrometer.tracing.Tracer;
 import no.fintlabs.ProblemDetailFactory;
+import no.fintlabs.RequestBodyLogging;
 import no.fintlabs.member.Member;
 import no.fintlabs.member.MemberResponseFactory;
 import no.fintlabs.membership.MembershipRepository;
@@ -9,17 +10,14 @@ import no.fintlabs.membership.MembershipService;
 import no.fintlabs.opa.AuthorizationClient;
 import no.fintlabs.roleCatalogMembership.RoleCatalogMembershipPublishingComponent;
 import no.fintlabs.roleCatalogRole.RoleCatalogPublishingComponent;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.setup.MockMvcBuilders;
-import org.springframework.web.context.WebApplicationContext;
 
 import java.util.List;
 
@@ -34,43 +32,38 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @WebMvcTest(RoleController.class)
 public class RoleControllerTest {
 
-    @MockBean
+    @MockitoBean
     private RoleService roleServiceMock;
 
-    @MockBean
+    @MockitoBean
     private MemberResponseFactory memberResponseFactory;
 
-    @MockBean
+    @MockitoBean
     private AuthorizationClient authorizationClient;
 
-    @MockBean
+    @MockitoBean
     private MembershipRepository membershipRepository;
 
-    @MockBean
+    @MockitoBean
     private MembershipService membershipService;
 
+    @Autowired
     private MockMvc mockMvc;
 
-    @Autowired
-    private WebApplicationContext context;
-
-    @MockBean
+    @MockitoBean
     private Tracer tracer;
 
-    @MockBean
+    @MockitoBean
     private ProblemDetailFactory problemDetailFactory;
 
-    @MockBean
+    @MockitoBean
+    private RequestBodyLogging requestBodyLogging;
+
+    @MockitoBean
     private RoleCatalogMembershipPublishingComponent roleCatalogMembershipPublishingComponent;
 
-    @MockBean
+    @MockitoBean
     private RoleCatalogPublishingComponent roleCatalogPublishingComponent;
-
-    @BeforeEach
-    public void setup() {
-        this.mockMvc = MockMvcBuilders.webAppContextSetup(this.context).build();
-
-    }
 
     @Test
     void shouldGetMembersByRoleId() throws Exception {

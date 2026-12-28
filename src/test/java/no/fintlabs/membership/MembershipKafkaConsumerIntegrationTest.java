@@ -13,7 +13,7 @@ import org.apache.kafka.clients.producer.ProducerConfig;
 import org.apache.kafka.common.serialization.StringSerializer;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.context.annotation.Import;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
@@ -46,28 +46,28 @@ public class MembershipKafkaConsumerIntegrationTest {
     private static final String topicOrgId = "testorgmembership";
     private static final String topicDomainContext = "testdomainmembership";
 
-    @MockBean
+    @MockitoBean
     private RoleCatalogMembershipEntityProducerService roleCatalogMembershipEntityProducerService;
 
-    @MockBean
+    @MockitoBean
     private RoleCatalogRoleEntityProducerService roleCatalogRoleEntityProducerService;
 
-    @MockBean
+    @MockitoBean
     private RoleCatalogPublishingComponent roleCatalogPublishingComponent;
 
-    @MockBean
+    @MockitoBean
     private RoleCatalogMembershipPublishingComponent roleCatalogMembershipPublishingComponent;
 
-    @MockBean
+    @MockitoBean
     private FintKontrollSecurityConfig fintKontrollSecurityConfig;
 
-    @MockBean
+    @MockitoBean
     private MembershipRepository membershipRepositoryMock;
 
-    @MockBean
+    @MockitoBean
     private RoleRepository roleRepositoryMock;
 
-    @MockBean
+    @MockitoBean
     private MemberRepository memberRepositoryMock;
 
     @Container

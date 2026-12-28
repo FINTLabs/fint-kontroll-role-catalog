@@ -22,8 +22,6 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.data.web.SortDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -46,8 +44,7 @@ public class RoleController {
     private final RoleCatalogPublishingComponent roleCatalogPublishingComponent;
 
     @GetMapping("/old")
-    public ResponseEntity<Map<String, Object>> getRoles(@AuthenticationPrincipal Jwt jwt,
-                                                        @RequestParam(value = "search", defaultValue = "%") String search,
+    public ResponseEntity<Map<String, Object>> getRoles(@RequestParam(value = "search", defaultValue = "%") String search,
                                                         @RequestParam(value = "orgunits", required = false) List<String> orgUnits,
                                                         @RequestParam(value = "roletype", defaultValue = "ALLTYPES") String roleType,
                                                         @RequestParam(value = "aggroles", required = false) Boolean aggRoles,
@@ -99,8 +96,7 @@ public class RoleController {
     }
 
     @GetMapping("{id}/members")
-    public ResponseEntity<RoleMemberDto> getMembersByRoleId(@AuthenticationPrincipal Jwt jwt,
-                                                            @PathVariable Long id,
+    public ResponseEntity<RoleMemberDto> getMembersByRoleId(@PathVariable Long id,
                                                             @RequestParam(value = "name", required = false, defaultValue = "") String name,
                                                             @RequestParam(defaultValue = "0") int page,
                                                             @RequestParam(defaultValue = "${fint.kontroll.role-catalog.pagesize:20}") int size) {
