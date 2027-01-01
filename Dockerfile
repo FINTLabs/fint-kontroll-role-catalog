@@ -1,4 +1,4 @@
-FROM gradle:9.9.3-jdk25-noble@sha256:4de4eebdeeaa58e2205e7705caa5260132b246b08ec70f3b154040e0c9a5a59e AS builder
+FROM gradle:9.9.4-jdk25-noble@sha256:54f0395d71dc22fdead6084b929a7ef5d1f355bd2c0837e544ecced86daa3341 AS builder
 USER root
 COPY . .
 
